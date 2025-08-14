@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Barbería Cristofer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 transition-colors duration-300 dark:from-gray-900 dark:to-gray-800">
+    <div class="min-h-screen flex flex-col">
+        <!-- Barra de navegación superior -->
+        <nav class="glass shadow-lg dark:text-white sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Barbería Cristofer</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <button id="themeToggle" class="mr-4 p-2 rounded-full hover:bg-gray-200/50 dark:hover:bg-gray-700/50 transition-colors duration-300">
+                            <i class="fas fa-moon text-gray-700 dark:hidden"></i>
+                            <i class="fas fa-sun text-yellow-300 hidden dark:block"></i>
+                        </button>
+                        <div class="ml-3 relative">
+                            <div>
+                                <button id="userMenuButton" class="flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    <span class="mr-2 text-gray-700 dark:text-gray-300" id="userName">Usuario</span>
+                                    <i class="fas fa-user-circle text-2xl text-blue-500 dark:text-blue-400"></i>
+                                </button>
+                            </div>
+                            <div id="userMenu" class="hidden origin-top-right absolute right-0 mt-2 w-48 rounded-xl-plus shadow-lg py-1 glass ring-1 ring-black ring-opacity-5 z-50">
+                                <div class="px-4 py-2 text-xs text-gray-500 dark:text-gray-400" id="userRole">Rol: Dueño</div>
+                                <a href="#" id="logoutButton" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100/50 dark:text-gray-300 dark:hover:bg-gray-700/50">Cerrar sesión</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex flex-col md:flex-row flex-1">
+            <!-- Barra lateral de navegación -->
+            <div class="glass shadow-lg w-full md:w-64 md:flex-shrink-0 dark:text-white md:sticky md:top-16 md:h-[calc(100vh-4rem)] md:overflow-y-auto">
+                <div class="p-4">
+                    <nav>
+                        <ul>
+                            <li class="mb-2">
+                                <a href="dashboard.html" class="sidebar-item active flex items-center p-3 text-gray-900 rounded-lg bg-blue-50 dark:bg-gray-700/50 dark:text-white">
+                                    <i class="fas fa-tachometer-alt w-6 text-blue-500"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="mb-2 dueno-only">
+                                <a href="cortes.html" class="sidebar-item flex items-center p-3 text-gray-700 rounded-lg hover:bg-gray-100/50 dark:text-gray-300 dark:hover:bg-gray-700/50">
+                                    <i class="fas fa-cut w-6 text-indigo-500"></i>
+                                    <span>Gestión de Cortes</span>
+                                </a>
+                            </li>
+                            <li class="mb-2 dueno-only">
+                                <a href="empleados.html" class="sidebar-item flex items-center p-3 text-gray-700 rounded-lg hover:bg-gray-100/50 dark:text-gray-300 dark:hover:bg-gray-700/50">
+                                    <i class="fas fa-users w-6 text-purple-500"></i>
+                                    <span>Gestión de Empleados</span>
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="reportes.html" class="sidebar-item flex items-center p-3 text-gray-700 rounded-lg hover:bg-gray-100/50 dark:text-gray-300 dark:hover:bg-gray-700/50">
+                                    <i class="fas fa-chart-bar w-6 text-green-500"></i>
+                                    <span>Reportes</span>
+                                </a>
+                            </li>
+                            <li class="mb-2 empleado-only" style="display: none;">
+                                <a href="#" id="registrarCorteBtn" class="sidebar-item flex items-center p-3 text-gray-700 rounded-lg hover:bg-gray-100/50 dark:text-gray-300 dark:hover:bg-gray-700/50">
+                                    <i class="fas fa-plus-circle w-6 text-red-500"></i>
+                                    <span>Registrar Corte</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <main class="flex-1 p-6">
+                <h1 class="text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mb-6">Dashboard</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Tarjeta de resumen: Cortes hoy -->
+                    <div class="glass rounded-xl-plus shadow-lg p-6 hover-lift">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full gradient-blue text-white mr-4">
+                                <i class="fas fa-cut text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Cortes Hoy</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-white" id="cortesHoy">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta de resumen: Ingresos hoy -->
+                    <div class="glass rounded-xl-plus shadow-lg p-6 hover-lift">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full gradient-green text-white mr-4">
+                                <i class="fas fa-dollar-sign text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Ingresos Hoy</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-white" id="ingresosHoy">$0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta de resumen: Total empleados -->
+                    <div class="glass rounded-xl-plus shadow-lg p-6 hover-lift dueno-only">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full gradient-purple text-white mr-4">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Empleados</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-white" id="totalEmpleados">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gráficos -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Gráfico de ingresos semanales -->
+                    <div class="glass rounded-xl-plus shadow-lg p-6 chart-container">
+                        <h2 class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mb-4">Ingresos Semanales</h2>
+                        <div class="h-64">
+                            <canvas id="ingresosSemanaChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Gráfico de cortes por tipo -->
+                    <div class="glass rounded-xl-plus shadow-lg p-6 chart-container">
+                        <h2 class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mb-4">Cortes por Tipo</h2>
+                        <div class="h-64">
+                            <canvas id="cortesTipoChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal para registrar corte (solo empleados) -->
+    <div id="registrarCorteModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="glass rounded-xl-plus shadow-xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Registrar Corte</h3>
+                <button id="cerrarModalBtn" class="text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-100">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="registrarCorteForm">
+                <div class="mb-4">
+                    <label for="tipoCorte" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tipo de Corte</label>
+                    <select id="tipoCorte" name="tipoCorte" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                        <option value="">Seleccionar tipo de corte</option>
+                        <!-- Opciones cargadas dinámicamente desde Firebase -->
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="precioCorte" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Precio</label>
+                    <input type="text" id="precioCorte" name="precioCorte" readonly class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 dark:bg-gray-600 dark:border-gray-600 dark:text-white">
+                </div>
+                
+                <div class="flex justify-end">
+                    <button type="submit" class="btn-primary text-white font-medium py-2 px-4 rounded-lg transition-colors duration-300">
+                        <i class="fas fa-save mr-2"></i> Guardar Registro
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { auth, db } from "../js/firebase-config.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+        import { collection, query, where, getDocs, addDoc, serverTimestamp, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        // Verificar autenticación
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // Usuario autenticado
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    document.getElementById('userName').textContent = userData.nombre;
+                    document.getElementById('userRole').textContent = `Rol: ${userData.rol}`;
+                    
+                    // Mostrar/ocultar elementos según el rol
+                    if (userData.rol === "dueño") {
+                        document.querySelectorAll('.dueno-only').forEach(el => el.style.display = 'block');
+                        document.querySelectorAll('.empleado-only').forEach(el => el.style.display = 'none');
+                    } else if (userData.rol === "empleado") {
+                        document.querySelectorAll('.dueno-only').forEach(el => el.style.display = 'none');
+                        document.querySelectorAll('.empleado-only').forEach(el => el.style.display = 'block');
+                    }
+                    
+                    // Cargar datos del dashboard
+                    cargarDatosDashboard(userData.rol, user.uid);
+                    
+                    // Si es empleado, cargar tipos de corte para el modal
+                    if (userData.rol === "empleado") {
+                        cargarTiposCorte();
+                    }
+                } else {
+                    console.error("No se encontraron datos del usuario");
+                    signOut(auth).then(() => {
+                        window.location.href = "login.html";
+                    });
+                }
+            } else {
+                // Usuario no autenticado, redirigir al login
+                window.location.href = "login.html";
+            }
+        });
+
+        // Cerrar sesión
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = "login.html";
+            });
+        });
+
+        // Mostrar/ocultar menú de usuario
+        document.getElementById('userMenuButton').addEventListener('click', () => {
+            document.getElementById('userMenu').classList.toggle('hidden');
+        });
+
+        // Cerrar menú al hacer clic fuera
+        window.addEventListener('click', (e) => {
+            if (!document.getElementById('userMenuButton').contains(e.target)) {
+                document.getElementById('userMenu').classList.add('hidden');
+            }
+        });
+
+        // Funcionalidad para empleados: Registrar corte
+        document.getElementById('registrarCorteBtn')?.addEventListener('click', () => {
+            document.getElementById('registrarCorteModal').classList.remove('hidden');
+        });
+
+        document.getElementById('cerrarModalBtn')?.addEventListener('click', () => {
+            document.getElementById('registrarCorteModal').classList.add('hidden');
+        });
+
+        // Cargar tipos de corte en el select
+        async function cargarTiposCorte() {
+            const tipoCorteSelect = document.getElementById('tipoCorte');
+            const cortesSnapshot = await getDocs(collection(db, "cortes"));
+            
+            tipoCorteSelect.innerHTML = '<option value="">Seleccionar tipo de corte</option>';
+            
+            cortesSnapshot.forEach(doc => {
+                const corte = doc.data();
+                const option = document.createElement('option');
+                option.value = doc.id;
+                option.textContent = corte.nombre;
+                option.dataset.precio = corte.precio;
+                tipoCorteSelect.appendChild(option);
+            });
+            
+            // Actualizar precio al seleccionar un corte
+            tipoCorteSelect.addEventListener('change', () => {
+                const selectedOption = tipoCorteSelect.options[tipoCorteSelect.selectedIndex];
+                const precio = selectedOption.dataset.precio || '';
+                document.getElementById('precioCorte').value = precio ? `$${precio}` : '';
+            });
+        }
+
+        // Registrar corte (para empleados)
+        document.getElementById('registrarCorteForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const tipoCorteSelect = document.getElementById('tipoCorte');
+            const corteId = tipoCorteSelect.value;
+            
+            if (!corteId) return;
+            
+            const selectedOption = tipoCorteSelect.options[tipoCorteSelect.selectedIndex];
+            const corteNombre = selectedOption.textContent;
+            const precio = parseFloat(selectedOption.dataset.precio);
+            
+            try {
+                const user = auth.currentUser;
+                const userDoc = await getDocs(query(collection(db, "users"), where("email", "==", user.email)));
+                const userData = userDoc.docs[0].data();
+                
+                await addDoc(collection(db, "registrosCortes"), {
+                    empleadoId: user.uid,
+                    empleadoNombre: userData.nombre,
+                    corteId: corteId,
+                    corteNombre: corteNombre,
+                    precio: precio,
+                    fecha: serverTimestamp()
+                });
+                
+                alert("Corte registrado con éxito");
+                document.getElementById('registrarCorteModal').classList.add('hidden');
+                document.getElementById('registrarCorteForm').reset();
+                
+                // Actualizar datos del dashboard
+                cargarDatosDashboard("empleado", user.uid);
+                
+            } catch (error) {
+                console.error("Error al registrar corte:", error);
+                alert("Error al registrar el corte");
+            }
+        });
+
+        // Cargar datos del dashboard
+        async function cargarDatosDashboard(rol, userId) {
+            try {
+                // Obtener fecha de hoy (inicio y fin)
+                const hoy = new Date();
+                hoy.setHours(0, 0, 0, 0);
+                const finHoy = new Date(hoy);
+                finHoy.setHours(23, 59, 59, 999);
+                
+                // Consulta para cortes de hoy
+                let cortesHoyQuery;
+                
+                if (rol === "dueño") {
+                    cortesHoyQuery = query(
+                        collection(db, "registrosCortes"),
+                        where("fecha", ">=", hoy),
+                        where("fecha", "<=", finHoy)
+                    );
+                } else {
+                    cortesHoyQuery = query(
+                        collection(db, "registrosCortes"),
+                        where("empleadoId", "==", userId),
+                        where("fecha", ">=", hoy),
+                        where("fecha", "<=", finHoy)
+                    );
+                }
+                
+                const cortesHoySnapshot = await getDocs(cortesHoyQuery);
+                const numCortesHoy = cortesHoySnapshot.size;
+                
+                // Calcular ingresos de hoy
+                let ingresosHoy = 0;
+                cortesHoySnapshot.forEach(doc => {
+                    ingresosHoy += doc.data().precio;
+                });
+                
+                // Actualizar UI
+                document.getElementById('cortesHoy').textContent = numCortesHoy;
+                document.getElementById('ingresosHoy').textContent = `$${ingresosHoy.toFixed(2)}`;
+                
+                // Si es dueño, obtener total de empleados
+                if (rol === "dueño") {
+                    const empleadosQuery = query(
+                        collection(db, "users"),
+                        where("rol", "==", "empleado")
+                    );
+                    const empleadosSnapshot = await getDocs(empleadosQuery);
+                    document.getElementById('totalEmpleados').textContent = empleadosSnapshot.size;
+                }
+                
+                // Cargar datos para gráficos
+                cargarGraficos(rol, userId);
+                
+            } catch (error) {
+                console.error("Error al cargar datos del dashboard:", error);
+            }
+        }
+
+        // Cargar gráficos
+        async function cargarGraficos(rol, userId) {
+            try {
+                // Importar las funciones necesarias de charts.js y dashboard.js
+                const { obtenerDatosIngresosSemana, obtenerDatosCortesporTipo } = await import('../js/charts.js');
+                const { inicializarGraficos } = await import('../js/dashboard.js');
+                
+                // Obtener datos para los gráficos
+                const datosIngresos = await obtenerDatosIngresosSemana(userId, rol);
+                const datosCortes = await obtenerDatosCortesporTipo(userId, rol);
+                
+                // Inicializar los gráficos con los datos obtenidos
+                inicializarGraficos(datosIngresos, datosCortes);
+            } catch (error) {
+                console.error("Error al cargar los gráficos:", error);
+            }
+        }
+    </script>
+    
+    <!-- Eliminar estas líneas -->
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="../js/charts.js"></script>
+    
+    <!-- Reemplazar con esto -->
+    <!-- Theme Toggle -->
+    <script src="../js/theme.js"></script>
+    </body>
+    </html>
